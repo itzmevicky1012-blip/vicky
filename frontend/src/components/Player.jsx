@@ -8,10 +8,13 @@ import './Player.css';
 
 const Player = () => {
   const { state, dispatch } = usePlayer();
+  const { state: favoritesState } = useFavorites();
   const audioRef = useRef();
   const [isShuffle, setIsShuffle] = useState(false);
   const [isRepeat, setIsRepeat] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [showQueue, setShowQueue] = useState(false);
+  const [isFullWidth, setIsFullWidth] = useState(false);
 
   useEffect(() => {
     const audio = audioRef.current;
