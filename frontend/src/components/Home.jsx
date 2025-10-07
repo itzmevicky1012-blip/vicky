@@ -1,7 +1,9 @@
 import React from 'react';
 import { mockSongs, mockPlaylists } from '../data/mockData';
 import { usePlayer } from '../context/PlayerContext';
-import { Play, Music2, TrendingUp } from 'lucide-react';
+import { useFavorites } from '../context/FavoritesContext';
+import { Play, Music2, TrendingUp, Clock, Sparkles } from 'lucide-react';
+import FavoriteButton from './FavoriteButton';
 import './Home.css';
 
 const Home = () => {
