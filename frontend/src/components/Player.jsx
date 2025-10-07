@@ -130,14 +130,25 @@ const Player = () => {
     return (
       <div className="player player-empty">
         <div className="player-container">
-          <p className="empty-message">Select a song to start playing</p>
+          <div className="empty-content">
+            <p className="empty-message">Select a song to start playing</p>
+            <button 
+              className="queue-toggle empty"
+              onClick={() => setShowQueue(true)}
+              title="View Queue"
+            >
+              <List className="queue-icon" />
+              <span>Queue</span>
+            </button>
+          </div>
         </div>
+        <Queue isOpen={showQueue} onClose={() => setShowQueue(false)} />
       </div>
     );
   }
 
   return (
-    <div className="player">
+    <div className={`player ${isFullWidth ? 'full-width' : ''}`}>
       <audio ref={audioRef} />
       
       <div className="player-container">
@@ -147,10 +158,14 @@ const Player = () => {
             src={state.currentSong.image} 
             alt={state.currentSong.title}
             className="player-image"
+            onClick={() => setIsFullWidth(!isFullWidth)}
           />
           <div className="player-text">
-            <h3 className="player-title">{state.currentSong.title}</h3>
-            <p className="player-artist">{state.currentSong.artist}</p>
+            <div className="song-details">
+              <h3 className="player-title">{state.currentSong.title}</h3>
+              <p className="player-artist">{state.currentSong.artist}</p>
+            </div>
+            <FavoriteButton songId={state.currentSong.id} className="player-favorite" />
           </div>
         </div>
 
