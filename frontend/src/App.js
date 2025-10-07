@@ -36,21 +36,15 @@ function AppContent() {
 function App() {
   return (
     <div className="App">
-      <PlayerProvider>
-        <BrowserRouter>
-          <Navbar />
-          <main className="main-content">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/library" element={<Library />} />
-              <Route path="/playlist" element={<Playlist />} />
-              <Route path="/about" element={<About />} />
-            </Routes>
-          </main>
-          <Player />
-          <Footer />
-        </BrowserRouter>
-      </PlayerProvider>
+      <ThemeProvider>
+        <FavoritesProvider>
+          <PlayerProvider>
+            <BrowserRouter>
+              <AppContent />
+            </BrowserRouter>
+          </PlayerProvider>
+        </FavoritesProvider>
+      </ThemeProvider>
     </div>
   );
 }
