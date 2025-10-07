@@ -217,25 +217,42 @@ const Player = () => {
           </div>
         </div>
 
-        {/* Volume Control */}
-        <div className="player-volume">
-          <button className="volume-button" onClick={toggleMute}>
-            {isMuted || state.volume === 0 ? (
-              <VolumeX className="volume-icon" />
-            ) : (
-              <Volume2 className="volume-icon" />
-            )}
+        {/* Volume & Queue Control */}
+        <div className="player-extras">
+          <button 
+            className="queue-toggle"
+            onClick={() => setShowQueue(true)}
+            title="View Queue"
+          >
+            <List className="queue-icon" />
           </button>
-          <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.1"
-            value={state.volume}
-            onChange={handleVolumeChange}
-            className="volume-slider"
-          />
+          
+          <div className="player-volume">
+            <button className="volume-button" onClick={toggleMute}>
+              {isMuted || state.volume === 0 ? (
+                <VolumeX className="volume-icon" />
+              ) : (
+                <Volume2 className="volume-icon" />
+              )}
+            </button>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.1"
+              value={state.volume}
+              onChange={handleVolumeChange}
+              className="volume-slider"
+            />
+          </div>
         </div>
+      </div>
+      
+      <Queue isOpen={showQueue} onClose={() => setShowQueue(false)} />
+      
+      {/* Keyboard shortcuts indicator */}
+      <div className="keyboard-shortcuts">
+        <span className="shortcut-text">Press Space to play/pause, ← → for tracks, ↑ ↓ for volume</span>
       </div>
     </div>
   );
