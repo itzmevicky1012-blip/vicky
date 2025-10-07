@@ -357,19 +357,22 @@
 .song-title {
   font-size: 1.125rem;
   font-weight: 600;
-  color: white;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
 }
 
 .song-artist {
   font-size: 0.875rem;
-  color: #a0aec0;
+  color: var(--text-secondary);
   margin-bottom: 0.25rem;
+  transition: color 0.3s ease;
 }
 
 .song-duration {
   font-size: 0.75rem;
-  color: #718096;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
 }
 
 /* Trending Section */
