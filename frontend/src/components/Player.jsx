@@ -1,6 +1,9 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { usePlayer } from '../context/PlayerContext';
-import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Shuffle, Repeat } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Shuffle, Repeat, List, Heart } from 'lucide-react';
+import { useFavorites } from '../context/FavoritesContext';
+import Queue from './Queue';
+import FavoriteButton from './FavoriteButton';
 import './Player.css';
 
 const Player = () => {
