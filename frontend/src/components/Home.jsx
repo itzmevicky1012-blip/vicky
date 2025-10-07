@@ -52,20 +52,56 @@ const Home = () => {
           </div>
         </section>
 
+        {/* Recently Played */}
+        {recentlyPlayed.length > 0 && (
+          <section className="recent-section">
+            <div className="section-header">
+              <Clock className="section-icon" />
+              <h2 className="section-title">Recently Played</h2>
+            </div>
+            <div className="recent-grid">
+              {recentlyPlayed.map((song, index) => (
+                <div key={`recent-${song.id}`} className="recent-card">
+                  <div className="recent-image-container">
+                    <img src={song.image} alt={song.title} className="recent-image" />
+                    <button 
+                      className="play-button-small"
+                      onClick={() => handlePlaySong(song, mockSongs, mockSongs.indexOf(song))}
+                    >
+                      <Play className="play-icon-small" />
+                    </button>
+                  </div>
+                  <div className="recent-info">
+                    <h3 className="recent-title">{song.title}</h3>
+                    <p className="recent-artist">{song.artist}</p>
+                  </div>
+                  <FavoriteButton songId={song.id} className="small" />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Featured Songs */}
         <section className="featured-section">
-          <h2 className="section-title">Featured Songs</h2>
+          <div className="section-header">
+            <Sparkles className="section-icon" />
+            <h2 className="section-title">Featured Songs</h2>
+          </div>
           <div className="songs-grid">
             {featuredSongs.map((song, index) => (
-              <div key={song.id} className="song-card">
+              <div key={song.id} className="song-card enhanced">
                 <div className="song-image-container">
                   <img src={song.image} alt={song.title} className="song-image" />
-                  <button 
-                    className="play-button"
-                    onClick={() => handlePlaySong(song, mockSongs, index)}
-                  >
-                    <Play className="play-icon" />
-                  </button>
+                  <div className="song-overlay">
+                    <button 
+                      className="play-button"
+                      onClick={() => handlePlaySong(song, mockSongs, index)}
+                    >
+                      <Play className="play-icon" />
+                    </button>
+                    <FavoriteButton songId={song.id} />
+                  </div>
                 </div>
                 <div className="song-info">
                   <h3 className="song-title">{song.title}</h3>
