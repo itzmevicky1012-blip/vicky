@@ -77,18 +77,38 @@
   height: 3.5rem;
   object-fit: cover;
   border-radius: 0.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.player-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px var(--shadow-color);
+}
+
+.player.full-width .player-image {
+  width: 5rem;
+  height: 5rem;
 }
 
 .player-text {
   min-width: 0;
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.song-details {
+  flex: 1;
+  min-width: 0;
 }
 
 .player-title {
   font-size: 1rem;
   font-weight: 600;
-  color: white;
+  color: var(--text-primary);
   margin-bottom: 0.25rem;
   white-space: nowrap;
   overflow: hidden;
@@ -97,10 +117,18 @@
 
 .player-artist {
   font-size: 0.875rem;
-  color: #a0aec0;
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.player.full-width .player-title {
+  font-size: 1.25rem;
+}
+
+.player.full-width .player-artist {
+  font-size: 1rem;
 }
 
 /* Controls */
