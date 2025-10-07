@@ -19,6 +19,34 @@ code {
 
 
 @layer base {
+  :root[data-theme="light"] {
+        --app-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+        --card-bg: rgba(255, 255, 255, 0.8);
+        --card-border: rgba(0, 0, 0, 0.1);
+        --text-primary: #1a202c;
+        --text-secondary: #4a5568;
+        --text-muted: #718096;
+        --nav-bg: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+        --player-bg: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        --footer-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        --gradient-primary: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        --shadow-color: rgba(0, 0, 0, 0.1);
+    }
+    
+  :root[data-theme="dark"], :root {
+        --app-bg: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --card-border: rgba(255, 255, 255, 0.1);
+        --text-primary: #ffffff;
+        --text-secondary: #a0aec0;
+        --text-muted: #718096;
+        --nav-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        --player-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        --footer-bg: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+        --gradient-primary: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+    }
+
   :root {
         --background: 0 0% 100%;
         --foreground: 0 0% 3.9%;
