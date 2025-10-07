@@ -8,6 +8,7 @@ import './Home.css';
 
 const Home = () => {
   const { dispatch } = usePlayer();
+  const { state: favoritesState, dispatch: favoritesDispatch } = useFavorites();
 
   const handlePlaySong = (song, playlist, index) => {
     dispatch({
@@ -15,10 +16,14 @@ const Home = () => {
       payload: { song, playlist, index }
     });
     dispatch({ type: 'SET_PLAYING', payload: true });
+    
+    // Add to recently played
+    favoritesDispatch({ type: 'ADD_TO_RECENT', payload: song });
   };
 
   const featuredSongs = mockSongs.slice(0, 4);
   const trendingSongs = mockSongs.slice(2, 6);
+  const recentlyPlayed = favoritesState.recentlyPlayed.slice(0, 6);
 
   return (
     <div className="home">
